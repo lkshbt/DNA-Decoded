@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNAdecoded | Bio-Computational Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* STRICTLY PURE HTML & CSS 
+           Theme: Computational Biology / Dark Matrix Green
+        */
+
+        :root {
+            --bg-main: #020d0a; 
+            --ui-card: #061a14; 
+            --ui-node: #0a261e; 
+            
+            /* DNA Palette */
+            --dna-a: #ff4757;
+            --dna-t: #ffa502;
+            --dna-c: #2e86de;
+            --dna-g: #2ed573;
+            --dna-vibrant: linear-gradient(135deg, #10b981, #06b6d4, #8b5cf6);
+            
+            /* Brand Colors */
+            --instagram-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --linkedin-blue: #0077b5;
+
+            --text-primary: #f0fdf4;
+            --text-secondary: #86efac;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1.25rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Nucleotide Stream Background Animation */
+        body::before {
+            content: "A T C G G C T A A G C T T C G A G C T A T T C G G C A T T A G C G A T C G A T C G T A C G T A C G T A C G T A C G T A C G T A C G T A C G";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            opacity: 0.12;
+            word-break: break-all;
+            line-height: 1.5;
+            z-index: -1;
+            animation: scrollDNA 120s linear infinite;
+            padding: 20px;
+            pointer-events: none;
+            background: linear-gradient(to bottom, var(--dna-g), var(--dna-c), var(--dna-t), var(--dna-a));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes scrollDNA {
+            from { transform: translateY(0); }
+            to { transform: translateY(-50%); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 580px;
+            background: var(--ui-card);
+            border-radius: 24px;
+            padding: 3rem;
+            position: relative;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Header Styles */
+        .bio-header {
+            margin-bottom: 3.5rem;
+            text-align: center;
+        }
+
+        .avatar-vis {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            padding: 3px;
+            background: var(--dna-vibrant);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morphing 8s infinite alternate ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            100% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+        }
+
+        .avatar-content {
+            background: var(--ui-card);
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            color: #10b981;
+            font-size: 1.5rem;
+        }
+
+        .bio-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            background: var(--dna-vibrant);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .bio-header p {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+        }
+
+        /* Sections */
+        .section-block {
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .color-bar {
+            height: 1px;
+            flex-grow: 1;
+            background: linear-gradient(to right, var(--dna-g), transparent);
+            opacity: 0.3;
+        }
+
+        .section-label h2 {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            letter-spacing: 0.12em;
+        }
+
+        .link-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        /* Node Link Cards */
+        .node-card {
+            display: flex;
+            align-items: center;
+            padding: 1.15rem 1.4rem;
+            background: var(--ui-node);
+            border: 1px solid rgba(16, 185, 129, 0.08);
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                        border-color 0.3s ease, 
+                        background 0.3s ease;
+            position: relative;
+        }
+
+        .node-card:hover {
+            transform: translateX(10px);
+            background: rgba(16, 185, 129, 0.06);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        .node-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.25rem;
+            color: white;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .ig-node .node-icon-box {
+            background: var(--instagram-grad);
+        }
+
+        .li-node .node-icon-box {
+            background: var(--linkedin-blue);
+        }
+
+        .node-card:hover .node-icon-box {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .node-info {
+            flex-grow: 1;
+        }
+
+        .node-name {
+            display: block;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 2px;
+        }
+
+        .node-handle {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            opacity: 0.8;
+        }
+
+        .chevron {
+            color: var(--text-secondary);
+            opacity: 0.4;
+            transition: all 0.3s ease;
+        }
+
+        .node-card:hover .chevron {
+            transform: translateX(4px);
+            opacity: 1;
+            color: var(--dna-g);
+        }
+
+        /* Footer */
+        .contact-btn {
+            margin-top: 1rem;
+            padding: 1.25rem;
+            background: var(--dna-vibrant);
+            color: var(--bg-main);
+            text-decoration: none;
+            border-radius: 14px;
+            display: block;
+            text-align: center;
+            font-weight: 800;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.25);
+        }
+
+        /* .metadata {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            opacity: 0.4;
+        } */
+
+        @media (max-width: 480px) {
+            .container { padding: 2rem 1.25rem; border-radius: 0; }
+            .bio-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="bio-header">
+            <div class="avatar-vis">
+                <div class="avatar-content">DNA</div>
+            </div>
+            <h1>DNAdecoded</h1>
+            <p>Sequencing_Social_Nodes</p>
+        </header>
+
+        <main>
+            
+            <!-- Instagram Section -->
+            <section class="section-block">
+                <div class="section-label">
+                    <h2>// Instagram</h2>
+                    <div class="color-bar"></div>
+                </div>
+                <div class="link-grid">
+                    <a href="https://www.instagram.com/me.sneha.__?igsh=OWFicnJid21raHJo" target="_blank" class="node-card ig-node">
+                        <div class="node-icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </div>
+                        <div class="node-info">
+                            <span class="node-name">Sneha Dubey</span>
+                            <span class="node-handle">@me.sneha__</span>
+                        </div>
+                        <span class="chevron">→</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/thepunitkant_10?igsh=MTZncWdnYno2YnVxMA==" target="_blank" class="node-card ig-node">
+                        <div class="node-icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </div>
+                        <div class="node-info">
+                            <span class="node-name">Punit Kant</span>
+                            <span class="node-handle">@thepunitkant_10</span>
+                        </div>
+                        <span class="chevron">→</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/karmjeetsinhhh_09?igsh=MjFtZ2t0NzR3dmlw" target="_blank" class="node-card ig-node">
+                        <div class="node-icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </div>
+                        <div class="node-info">
+                            <span class="node-name">Karmjeetsinh</span>
+                            <span class="node-handle">@karmjeetsinhhh_09</span>
+                        </div>
+                        <span class="chevron">→</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/lksh_saini?igsh=aW5peHk2amhuZ2dp" target="_blank" class="node-card ig-node">
+                        <div class="node-icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </div>
+                        <div class="node-info">
+                            <span class="node-name">Lakshay Saini</span>
+                            <span class="node-handle">@lksh_saini</span>
+                        </div>
+                        <span class="chevron">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- LinkedIn Section -->
+            <section class="section-block">
+                <div class="section-label">
+                    <h2>// LinkedIn</h2>
+                    <div class="color-bar"></div>
+                </div>
+                <div class="link-grid">
+                    <a href="https://www.linkedin.com/in/sneha-dubey-579913330" target="_blank" class="node-card li-node">
+                        <div class="node-icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        </div>
+                        <div class="node-info">
+                            <span class="node-name">Sneha Dubey</span>
+                            <span class="node-handle"></span>
+                        </div>
+                        <span class="chevron">→</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/punit-kant-93010a206" target="_blank" class="node-card li-node">
+                        <div class="node-icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        </div>
+                        <div class="node-info">
+                            <span class="node-name">Punit Kant</span>
+                            <span class="node-handle"></span>
+                        </div>
+                        <span class="chevron">→</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/karmjeetsinh-rathod-970165353" target="_blank" class="node-card li-node">
+                        <div class="node-icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        </div>
+                        <div class="node-info">
+                            <span class="node-name">Karmjeetsinh Rathod</span>
+                            <span class="node-handle"></span>
+                        </div>
+                        <span class="chevron">→</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/lakshay-saini-7606a1316" target="_blank" class="node-card li-node">
+                        <div class="node-icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        </div>
+                        <div class="node-info">
+                            <span class="node-name">Lakshay Saini</span>
+                            <span class="node-handle"></span>
+                        </div>
+                        <span class="chevron">→</span>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- <footer> -->
+            <!-- <a href="mailto:lakshay.bt.work@gmail.com" class="contact-btn">
+                INITIALIZE_CONTACT_PROTOCOL
+            </a> -->
+            <!-- <div class="metadata">
+                <span>V6.4_CORE_SYNC</span>
+                <span>STATE: OPTIMIZED</span>
+                <span>@2026_DNAD</span>
+            </div>
+        </footer> -->
+
+    </div>
+
+</body>
+</html>
